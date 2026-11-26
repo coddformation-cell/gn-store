@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import './App.css';
 
@@ -33,6 +33,7 @@ function App() {
   const [selected, setSelected] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { localStorage.setItem('gn-store-cart', JSON.stringify(cart)); }, [cart]);
   useEffect(() => {
@@ -69,6 +70,7 @@ function App() {
     };
   }, []);
   useEffect(() => {
+    railRef.current?.scrollTo({ left: 0, behavior: 'instant' });
     const shell = document.querySelector('.site-shell');
     const revealItems = shell?.querySelectorAll<HTMLElement>('[data-motion-reveal]');
     if (!shell || !revealItems?.length) return;
@@ -166,6 +168,12 @@ function App() {
   }, [category, query, sort]);
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+  const moveRail = (direction: -1 | 1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const card = rail.querySelector<HTMLElement>('.product-card');
+    rail.scrollBy({ left: direction * (card?.getBoundingClientRect().width ?? rail.clientWidth * 0.8) * 1.08, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
   const addToCart = (product: Product) => setCart((current) => {
     const line = current.find((item) => item.productId === product.id);
     return line ? current.map((item) => item.productId === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { productId: product.id, quantity: 1 }];
@@ -222,11 +230,12 @@ function App() {
         <div className="section-top" data-motion-reveal><div><p className="eyebrow">La sélection GN</p><h2>À chacun son <em>essentiel.</em></h2></div><p className="section-note">Les pièces et tarifs varient selon les arrivages. Écrivez-nous pour confirmer le modèle et sa disponibilité.</p></div>
         <div className="catalog-controls" data-motion-reveal><label className="search-box"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Rechercher un article" aria-label="Rechercher un article"/></label><label className="sort-control"><span>Trier</span><select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Trier les articles"><option value="featured">À la une</option><option value="name">Nom A–Z</option></select></label></div>
         <div className="category-tabs" role="group" aria-label="Filtrer par catégorie" data-motion-reveal>{categories.map((item) => <button key={item} type="button" className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div>
-        <div className="product-grid"><AnimatePresence mode="popLayout">{filteredProducts.map((product, index) => <motion.article layout initial={{ opacity: 0, y: 28, rotateX: 2 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.48, delay: Math.min(index, 5) * 0.055, ease: [0.2, 0.72, 0.18, 1] }} className="product-card" data-motion-reveal key={product.id} onPointerMove={(event) => moveTilt(event, '.product-photo', 5, 7)} onPointerLeave={(event) => resetTilt(event, '.product-photo')}>
+        <div className="rail-heading" data-motion-reveal><span>LA SÉLECTION EN MOUVEMENT</span><div className="rail-navigation"><p>Faites défiler pour découvrir les pièces</p><button type="button" onClick={() => moveRail(-1)} aria-label="Voir les articles précédents">←</button><button type="button" onClick={() => moveRail(1)} aria-label="Voir les articles suivants">→</button></div></div>
+        <div className="rail-window"><div className="rail-bar" aria-hidden="true"/><div className="product-grid" ref={railRef} role="region" aria-label="Galerie d’articles GN Store" tabIndex={0} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); moveRail(event.key === 'ArrowRight' ? 1 : -1); } }}><AnimatePresence mode="popLayout">{filteredProducts.map((product, index) => <motion.article layout initial={{ opacity: 0, y: 28, rotateX: 2 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.48, delay: Math.min(index, 5) * 0.055, ease: [0.2, 0.72, 0.18, 1] }} className="product-card" data-motion-reveal key={product.id} onPointerMove={(event) => moveTilt(event, '.product-photo', 5, 7)} onPointerLeave={(event) => resetTilt(event, '.product-photo')}>
           <button className="product-photo" type="button" onClick={() => setSelected(product)} aria-label={`Voir ${product.name}`}><img src={asset(product.image)} alt={product.name} loading={index > 2 ? 'lazy' : 'eager'}/><span className="photo-number">0{index + 1}</span><span className="quick-view">Voir l’article ↗</span></button>
           <div className="product-info"><div><span className="product-category">{product.category}</span><h3>{product.name}</h3></div><button type="button" className="add-button" onClick={() => addToCart(product)} aria-label={`Ajouter ${product.name} au panier`}>＋</button></div>
           <p className="price-note">Prix & disponibilité sur demande</p>
-        </motion.article>)}</AnimatePresence></div>
+        </motion.article>)}</AnimatePresence></div></div>
         {filteredProducts.length === 0 && category === 'Chaussures' && !query.trim() ? <div className="empty-state"><p>Les chaussures sont proposées en boutique. Demandez-nous les modèles et pointures actuellement disponibles.</p><a className="button button-dark" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Bonjour GN Store, quels modèles de chaussures et quelles pointures sont actuellement disponibles ?')}`} target="_blank" rel="noreferrer">Demander les modèles sur WhatsApp <span>↗</span></a></div> : filteredProducts.length === 0 && <p className="empty-state">Aucun article ne correspond à cette recherche. Essayez une autre catégorie ou contactez la boutique.</p>}
         <p className="catalog-footnote">Notre catalogue évolue avec les arrivages. Le montant final est confirmé par la boutique avant validation.</p>
       </section>

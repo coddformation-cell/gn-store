@@ -133,3 +133,22 @@
 @media(max-width:900px){.hero{gap:4%;padding-top:32px}.hero h1{font-size:clamp(54px,8vw,78px)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
 @media(max-width:600px){.announcement{font-size:8px;gap:10px;letter-spacing:.1em}.site-header{height:72px}.hero{padding:20px 18px 52px;gap:25px}.hero-image{height:clamp(290px,70vw,430px);grid-row:1;border-radius:2px}.hero-copy{grid-row:2;padding:3px 2px 0}.hero h1{font-size:clamp(52px,14vw,76px);line-height:.94}.hero-copy>p:not(.eyebrow){font-size:13px;line-height:1.75}.hero .button{margin-top:18px}.hero-signature{margin-top:28px}.hero-index{bottom:15px}.intro-strip{min-height:62px}.intro-strip span{font-size:7px}.intro-strip p{font-size:15px}.shop-section{padding:66px 18px 62px}.section-top{align-items:flex-start;display:block}.section-note{margin-top:15px}.catalog-controls{gap:12px}.search-box input{width:min(43vw,215px)}.category-tabs{padding:16px 0 20px}.product-grid{gap:24px 11px}.product-info{gap:5px}.product-info h3{font-size:17px}.price-note{font-size:9px}.product-photo{aspect-ratio:.78}.quick-view{display:none}.editorial-image{min-height:330px}.visit-section{padding:38px 19px}.footer-contact{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.product-card{transform:none!important}.product-photo img{transition:none}}
+
+/* Scrollable product rail inspired by 21st.dev Product Rail Gallery, using only GN Store photos. */
+.rail-heading{display:flex;justify-content:space-between;align-items:center;margin:30px 0 4px;padding:15px 0;border-top:1px solid var(--line)}
+.rail-heading>span{font-size:9px;letter-spacing:.18em;color:#8c7044}
+.rail-navigation{display:flex;align-items:center;gap:8px}
+.rail-navigation p{font-size:10px;color:var(--muted);margin:0 14px 0 0}
+.rail-navigation button{width:39px;height:39px;border:1px solid #d7d0c3;background:#f7f5f0;border-radius:50%;cursor:pointer;font-size:17px;transition:color .2s,background .2s,transform .2s}
+.rail-navigation button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.rail-window{position:relative;padding-top:15px}
+.rail-bar{position:absolute;z-index:0;top:7px;left:0;right:0;height:4px;border-radius:5px;background:linear-gradient(180deg,#d6d1c7,#6c665c 48%,#f0ece3);box-shadow:0 2px 3px #26201827}
+.product-grid{position:relative;display:flex;gap:clamp(14px,2.3vw,32px);overflow-x:auto;overflow-y:hidden;padding:24px 3px 25px;scroll-snap-type:x mandatory;scroll-padding-inline:3px;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a88d61 #e8e3d9;perspective:1400px}
+.product-card{position:relative;flex:0 0 clamp(235px,25vw,330px);padding-top:22px;scroll-snap-align:start}
+.product-card:before{content:"";position:absolute;left:50%;top:0;width:1px;height:25px;background:linear-gradient(#6b665d,#b5a681);transform:translateX(-50%)}
+.product-card:after{content:"";position:absolute;left:calc(50% - 4px);top:20px;width:8px;height:8px;border:1px solid #a88d61;border-radius:50%;background:var(--paper);box-shadow:0 1px 2px #27201830}
+.product-photo{aspect-ratio:.82;scroll-snap-align:start}
+.product-card:hover{z-index:2}
+.product-grid:focus-visible{outline:2px solid #a78c5d;outline-offset:4px}
+@media(max-width:700px){.rail-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-top:24px}.rail-navigation{width:100%;justify-content:flex-end}.rail-navigation p{margin-right:auto}.rail-navigation button{width:36px;height:36px}.product-grid{gap:14px;padding-top:21px;padding-bottom:20px}.product-card{flex-basis:min(78vw,330px)}.product-photo{aspect-ratio:.84}}
+@media(prefers-reduced-motion:reduce){.product-grid{scroll-behavior:auto;scroll-snap-type:x proximity}.rail-navigation button{transition:none}}

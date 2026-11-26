@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "project": {
+    "name": "gn-store",
+    "productType": "Fashion and accessories boutique in Abidjan",
+    "stack": [
+      "react",
+      "vite",
+      "motion"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/App.css",
+      "src/index.css"
+    ],
+    "components": [
+      "src/App.tsx"
+    ],
+    "assets": [
+      "public/gallery"
+    ],
+    "instructions": [
+      "README.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "ink": "#191615",
+      "paper": "#f4efe6",
+      "burgundy": "#8e3038",
+      "brass": "#c3a36d",
+      "muted": "#766c65"
+    },
+    "typography": {
+      "display": "Playfair Display",
+      "interface": "DM Sans"
+    },
+    "spacing": {
+      "density": "editorial",
+      "pageGutter": "clamp(20px, 5vw, 80px)"
+    },
+    "radius": {
+      "cards": "small",
+      "buttons": "pill and square mix"
+    },
+    "shadows": {
+      "style": "soft dimensional shadows on real product photos"
+    },
+    "motion": {
+      "style": "cinematic entrance, scroll-tied sphere, staggered editorial reveals, shared-image product details",
+      "reducedMotion": "honor prefers-reduced-motion"
+    },
+    "density": "editorial"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [
+      "React",
+      "Motion",
+      "semantic HTML"
+    ],
+    "patterns": [
+      "filterable product gallery",
+      "product detail dialog",
+      "cart drawer",
+      "WhatsApp order handoff"
+    ]
+  },
+  "constraints": {
+    "must": [
+      "Use real GN Store photography from public/gallery only.",
+      "Keep the store phone number out of visible page content; expose the WhatsApp icon as a wa.me link.",
+      "Do not invent prices, stock, sizes, materials, or shipping terms.",
+      "Keep the cart as a request that the shop confirms over WhatsApp.",
+      "Maintain responsive layouts, keyboard access, visible focus, and reduced-motion support."
+    ],
+    "avoid": [
+      "Do not use storefront/sign photos 9.jpeg, 10.jpeg, or 12.jpeg because the phone number is visible in them.",
+      "Do not use external stock photos or copied 21st component code as production markup.",
+      "Do not publish any design assets to the 21st community."
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Immersive GN editorial storefront",
+      "summary": "Rebuild the storefront around warm ivory, deep charcoal, burgundy, and brass; use the real interior as the hero, an editorial collection grid, a branded loading curtain, and the existing descending bronze sphere.",
+      "references": [
+        "21st.dev KNOCKOUT Landing Page (component 46649): editorial photo reveal, collection grid, quick product detail, and demo bag patterns; adapted without copying its code or assets.",
+        "21st.dev Runway Fashion Lookbook Carousel (component 44528): layered depth and scroll-led product storytelling; adapted to GN Store's actual photos."
+      ],
+      "reason": "Continues the user's requested immersive 3D and scroll-motion direction while making the brand and genuine boutique photography the focus."
+    },
+    {
+      "title": "Horizontally scrollable GN product rail",
+      "summary": "Replace the static card grid with a horizontal gallery rail, metallic rail line, suspended card details, responsive touch scroll and keyboard arrow navigation, reusing only actual GN Store photography and existing cart/detail actions.",
+      "references": [
+        "21st.dev Product Rail Gallery by @dhxwhy: rail-based physical presentation, hover depth and horizontal browsing patterns; adapted to GN Store photos and inventory without copying its component code or sample assets."
+      ],
+      "reason": "The reference fits the requested interface direction, while GN Store does not have isolated front/back garment photography required for a literal hanger simulation."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "project.stack:react,vite",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.assets:store interior, product displays, logo",
+      "source": "public/gallery"
+    },
+    {
+      "fact": "business facts: prices and exact stock are not supplied",
+      "source": "README.md"
+    }
+  ],
+  "generatedAt": "2026-11-26T16:17:01.987Z"
+}
