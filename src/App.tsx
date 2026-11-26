@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import './App.css';
 
 const whatsappNumber = '2250708028303';
@@ -15,7 +16,7 @@ const products: Product[] = [
   { id: 'bagues', name: 'Bagues', category: 'Bijoux', image: '/gallery/5.jpeg', description: 'Une sélection de bagues exposées en boutique. Envoyez-nous une photo ou décrivez le modèle recherché.' },
   { id: 'chapeau', name: 'Chapeau de ville', category: 'Chapeaux & casquettes', image: '/gallery/6.jpeg', description: 'Chapeau présenté avec une tenue de la boutique. Taille et disponibilité à confirmer.' },
   { id: 'casquettes', name: 'Casquettes', category: 'Chapeaux & casquettes', image: '/gallery/7.jpeg', description: 'Différents modèles de casquettes visibles en boutique. Modèles et couleurs selon disponibilité.' },
-  { id: 'vetements', name: 'Tenue habillée', category: 'Vêtements', image: '/gallery/9.jpeg', description: 'Tenue habillée présentée sur mannequin. Articles, tailles et disponibilité à confirmer auprès de la boutique.' },
+  { id: 'vetements', name: 'Tenue & accessoires', category: 'Vêtements', image: '/gallery/8.jpeg', description: 'Une tenue et des accessoires présentés en boutique. Articles, tailles et disponibilité à confirmer auprès de la boutique.' },
   { id: 'accessoires', name: 'Accessoires & lunettes', category: 'Accessoires', image: '/gallery/8.jpeg', description: 'Une sélection d’accessoires photographiée en boutique. Écrivez-nous pour confirmer le modèle.' },
 ];
 
@@ -195,7 +196,7 @@ function App() {
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
-  return <div className="site-shell">
+  return <MotionConfig reducedMotion="user"><div className="site-shell">
     {loaderState !== 'done' && <div className={`site-loader${loaderState === 'leaving' ? ' is-leaving' : ''}`} role="status" aria-live="polite" aria-label="Chargement de GN Store"><div className="loader-content"><div className="loader-orb" aria-hidden="true"/><p>GN <em>store</em></p><span>ARTISAN DU STYLE · ABIDJAN</span><div className="loader-track"><i/></div><small>PRÉPARATION DE LA SÉLECTION</small></div></div>}
     <div className="scroll-orb" aria-hidden="true"/>
     <div className="announcement">GN Store · Artisan du style <span>Abidjan, Côte d’Ivoire</span></div>
@@ -210,7 +211,7 @@ function App() {
 
     <main>
       <section className="hero" id="accueil" onPointerMove={(event) => moveTilt(event, '.hero-image', 4, 7)} onPointerLeave={(event) => resetTilt(event, '.hero-image')}>
-        <div className="hero-image"><img src={asset('/gallery/10.jpeg')} alt="Façade et entrée de la boutique GN Store à Abidjan"/><span className="image-caption">La maison GN Store · Abidjan</span></div>
+        <div className="hero-image"><img src={asset('/gallery/11.jpeg')} alt="Intérieur de la boutique GN Store, avec ses présentoirs et vêtements"/><span className="image-caption">La maison GN Store · Abidjan</span></div>
         <div className="hero-copy"><p className="eyebrow">L’art du détail, au quotidien</p><h1>Le style<br/><em>vous ressemble.</em></h1><p>Vêtements, chaussures et accessoires choisis pour affirmer votre allure. Découvrez notre univers et demandez les disponibilités directement à la boutique.</p><a href="#boutique" className="button button-light">Explorer la boutique <span>↗</span></a><div className="hero-signature"><span>01 —</span> L’élégance en mouvement</div></div>
         <div className="hero-index">GN / 2026</div>
       </section>
@@ -221,11 +222,11 @@ function App() {
         <div className="section-top" data-motion-reveal><div><p className="eyebrow">La sélection GN</p><h2>À chacun son <em>essentiel.</em></h2></div><p className="section-note">Les pièces et tarifs varient selon les arrivages. Écrivez-nous pour confirmer le modèle et sa disponibilité.</p></div>
         <div className="catalog-controls" data-motion-reveal><label className="search-box"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Rechercher un article" aria-label="Rechercher un article"/></label><label className="sort-control"><span>Trier</span><select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Trier les articles"><option value="featured">À la une</option><option value="name">Nom A–Z</option></select></label></div>
         <div className="category-tabs" role="group" aria-label="Filtrer par catégorie" data-motion-reveal>{categories.map((item) => <button key={item} type="button" className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div>
-        <div className="product-grid">{filteredProducts.map((product, index) => <article className="product-card" data-motion-reveal key={product.id} style={{ transitionDelay: `${Math.min(index, 5) * 75}ms` }} onPointerMove={(event) => moveTilt(event, '.product-photo', 5, 7)} onPointerLeave={(event) => resetTilt(event, '.product-photo')}>
+        <div className="product-grid"><AnimatePresence mode="popLayout">{filteredProducts.map((product, index) => <motion.article layout initial={{ opacity: 0, y: 28, rotateX: 2 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.48, delay: Math.min(index, 5) * 0.055, ease: [0.2, 0.72, 0.18, 1] }} className="product-card" data-motion-reveal key={product.id} onPointerMove={(event) => moveTilt(event, '.product-photo', 5, 7)} onPointerLeave={(event) => resetTilt(event, '.product-photo')}>
           <button className="product-photo" type="button" onClick={() => setSelected(product)} aria-label={`Voir ${product.name}`}><img src={asset(product.image)} alt={product.name} loading={index > 2 ? 'lazy' : 'eager'}/><span className="photo-number">0{index + 1}</span><span className="quick-view">Voir l’article ↗</span></button>
           <div className="product-info"><div><span className="product-category">{product.category}</span><h3>{product.name}</h3></div><button type="button" className="add-button" onClick={() => addToCart(product)} aria-label={`Ajouter ${product.name} au panier`}>＋</button></div>
           <p className="price-note">Prix & disponibilité sur demande</p>
-        </article>)}</div>
+        </motion.article>)}</AnimatePresence></div>
         {filteredProducts.length === 0 && category === 'Chaussures' && !query.trim() ? <div className="empty-state"><p>Les chaussures sont proposées en boutique. Demandez-nous les modèles et pointures actuellement disponibles.</p><a className="button button-dark" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Bonjour GN Store, quels modèles de chaussures et quelles pointures sont actuellement disponibles ?')}`} target="_blank" rel="noreferrer">Demander les modèles sur WhatsApp <span>↗</span></a></div> : filteredProducts.length === 0 && <p className="empty-state">Aucun article ne correspond à cette recherche. Essayez une autre catégorie ou contactez la boutique.</p>}
         <p className="catalog-footnote">Notre catalogue évolue avec les arrivages. Le montant final est confirmé par la boutique avant validation.</p>
       </section>
@@ -240,7 +241,7 @@ function App() {
     {selected && <div className="overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}><section className="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button className="close-button" onClick={() => setSelected(null)} aria-label="Fermer">×</button><img src={asset(selected.image)} alt={selected.name}/><div className="detail-copy"><span className="product-category">{selected.category}</span><h2 id="detail-title">{selected.name}</h2><p>{selected.description}</p><strong>Prix et disponibilité sur demande</strong><button className="button button-dark" onClick={() => { addToCart(selected); setSelected(null); setCartOpen(true); }}>Ajouter au panier <span>＋</span></button></div></section></div>}
 
     {cartOpen && <div className="overlay cart-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}><aside className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title"><div className="cart-heading"><h2 id="cart-title">Votre panier <span>({cartCount})</span></h2><button className="close-button" onClick={() => setCartOpen(false)} aria-label="Fermer le panier">×</button></div>{cartProducts.length ? <><div className="cart-items">{cartProducts.map(({ product, quantity }) => <div className="cart-item" key={product.id}><img src={asset(product.image)} alt=""/><div><strong>{product.name}</strong><span>{product.category}</span><div className="quantity-control"><button onClick={() => updateQuantity(product.id, -1)} aria-label="Retirer une unité">−</button><span>{quantity}</span><button onClick={() => updateQuantity(product.id, 1)} aria-label="Ajouter une unité">＋</button><button className="remove-line" onClick={() => setCart((current) => current.filter((item) => item.productId !== product.id))}>Supprimer</button></div></div></div>)}</div><p className="cart-total"><span>Total provisoire</span><strong>À confirmer</strong></p><p className="cart-hint">Ce panier prépare un message WhatsApp. La boutique confirmera les prix, les disponibilités et la livraison avant validation.</p><form className="checkout-form" onSubmit={goToWhatsApp}><h3>Préparer ma demande</h3><label>Votre nom<input name="name" autoComplete="name" required placeholder="Nom et prénom"/></label><label>Téléphone<input name="phone" type="tel" autoComplete="tel" required placeholder="Numéro joignable"/></label><label>Commune / ville<input name="city" autoComplete="address-level2" required placeholder="Ex. Cocody, Abidjan"/></label><button className="button button-dark" type="submit">Envoyer ma demande sur WhatsApp <span>↗</span></button></form></> : <div className="cart-empty"><p>Votre panier est encore vide.</p><button className="button button-dark" onClick={() => setCartOpen(false)}>Découvrir la sélection <span>↗</span></button></div>}</aside></div>}
-  </div>;
+  </div></MotionConfig>;
 }
 
 export default App;
